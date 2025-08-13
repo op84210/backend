@@ -1,0 +1,139 @@
+{
+  "info": {
+    "name": "ChatBot API",
+    "description": "ASP.NET Core ChatBot API with OpenAI integration",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5146",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/chat/test",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "chat", "test"]
+        },
+        "description": "檢查 API 是否正常運行"
+      }
+    },
+    {
+      "name": "Send Chat Message - 基本測試",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"message\": \"你好，請介紹一下你自己\",\n  \"userId\": \"test-user\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/chat",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "chat"]
+        },
+        "description": "傳送基本聊天訊息給 ChatBot"
+      }
+    },
+    {
+      "name": "Send Chat Message - 問問題",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"message\": \"請告訴我今天台灣的天氣如何？\",\n  \"userId\": \"weather-user\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/chat",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "chat"]
+        },
+        "description": "測試天氣相關問題"
+      }
+    },
+    {
+      "name": "Send Chat Message - 程式問題",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"message\": \"請用 C# 寫一個簡單的 Hello World 程式\",\n  \"userId\": \"developer-user\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/chat",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "chat"]
+        },
+        "description": "測試程式開發相關問題"
+      }
+    },
+    {
+      "name": "Send Chat Message - 空白測試 (錯誤案例)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"message\": \"\",\n  \"userId\": \"error-test-user\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/chat",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "chat"]
+        },
+        "description": "測試空白訊息的錯誤處理"
+      }
+    },
+    {
+      "name": "Send Chat Message - 無 userId",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"message\": \"這是一個沒有提供 userId 的測試訊息\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/chat",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "chat"]
+        },
+        "description": "測試沒有提供 userId 的情況"
+      }
+    }
+  ]
+}
